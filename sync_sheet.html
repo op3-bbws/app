@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinkronisasi Supabase ke Google Sheet — BBWS OP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4 font-sans text-slate-800">
+  <div class="w-full max-w-lg bg-white rounded-3xl shadow-lg p-7 space-y-5 border border-slate-200">
+    <div>
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700">SUPABASE → GOOGLE SHEET</span>
+      <h1 class="text-xl font-extrabold text-slate-900 mt-2">Sinkron Data Pegawai ke Spreadsheet</h1>
+      <p class="text-xs text-slate-500 mt-1">Mengambil data dari Supabase lalu mengirim bertahap (150 baris/batch) via Apps Script.</p>
+    </div>
+
+    <button id="btnSync" class="w-full py-3.5 rounded-2xl bg-[#0B2347] hover:bg-[#163E7A] text-white font-bold text-sm shadow transition">
+      Mulai Sinkronkan Semua Pegawai ke Sheet
+    </button>
+
+    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+      <div id="progBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+
+    <pre id="logBox" class="p-4 rounded-2xl bg-slate-900 text-emerald-300 text-xs max-h-60 overflow-y-auto leading-relaxed">Siap...</pre>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://zmkgodxhqhqgyzsbpbqz.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpta2dvZHhocWhxZ3l6c2JwYnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTEwNjUsImV4cCI6MjExMTM2NzA2NX0.FIeE5odbxMRwaK-RSV5xCGjJApqbdIMmJkxQi77j_uI";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycby4JsnK3-OsIyoxdLpZ1FRjAriibJI4BxNtNDPUh2WTFewYenzTagBvD3C1OXBcI-3fsQ/exec";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const logBox = document.getElementById("logBox");
+    const progBar = document.getElementById("progBar");
+    const btnSync = document.getElementById("btnSync");
+
+    function log(msg) {
+      logBox.textContent += "\n" + msg;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    btnSync.addEventListener("click", async () => {
+      btnSync.disabled = true;
+      logBox.textContent = "Mengambil seluruh data pegawai dari Supabase...";
+      progBar.style.width = "10%";
+
+      try {
+        const { data: pegawaiList, error } = await supabase
+          .from("pegawai")
+          .select("*")
+          .order("no_urut", { ascending: true });
+
+        if (error) throw error;
+        if (!pegawaiList || pegawaiList.length === 0) {
+          log("Data pegawai kosong di Supabase.");
+          return;
+        }
+
+        log(`Berhasil ambil ${pegawaiList.length} baris dari Supabase. Mulai kirim ke Sheet...`);
+        const batchSize = 150;
+        const totalBatches = Math.ceil(pegawaiList.length / batchSize);
+
+        for (let b = 0; b < totalBatches; b++) {
+          const chunk = pegawaiList.slice(b * batchSize, (b + 1) * batchSize);
+          log(`Mengirim batch ${b + 1}/${totalBatches} (${chunk.length} baris)...`);
+
+          await fetch(GAS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "syncBatchPegawai",
+              rows: chunk
+            })
+          });
+
+          const pct = Math.round(((b + 1) / totalBatches) * 100);
+          progBar.style.width = `${pct}%`;
+          await new Promise(r => setTimeout(r, 700));
+        }
+
+        log("SELESAI! Cek tab 'Pegawai' di Google Spreadsheet Anda.");
+      } catch (err) {
+        log("ERROR: " + (err.message || err));
+      } finally {
+        btnSync.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
