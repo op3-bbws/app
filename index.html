@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — E-Presensi & OP BBWS PUPR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #EEF2F9 0%, #E0E7F5 50%, #F8FAFC 100%);
+    }
+    .ios-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-slate-800">
+
+  <div class="w-full max-w-md ios-glass rounded-[32px] shadow-[0_20px_50px_rgba(15,44,89,0.12)] overflow-hidden">
+    <!-- Header PUPR -->
+    <div class="bg-gradient-to-br from-[#0F2C59] via-[#1B3F7A] to-[#25549E] p-8 text-white relative overflow-hidden">
+      <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-[#FDB813]/20 blur-xl"></div>
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-[#FDB813] text-[#0F2C59] flex items-center justify-center font-extrabold text-lg shadow-md">
+          PU
+        </div>
+        <div>
+          <p class="text-xs font-semibold tracking-wider uppercase text-[#FDB813]">Kementerian PUPR</p>
+          <h1 class="text-lg font-bold leading-tight">BBWS OP Terpadu 2026</h1>
+        </div>
+      </div>
+      <h2 class="text-2xl font-extrabold leading-snug">
+        Selamat Datang, <span class="text-[#FDB813]">Rekan OP.</span>
+      </h2>
+      <p class="text-xs text-blue-100 mt-1.5 leading-relaxed">
+        Sistem Presensi Berjenjang (0% • 50% • 100%), Penugasan & Monitoring Daerah Irigasi.
+      </p>
+    </div>
+
+    <!-- Form Login -->
+    <form id="loginForm" class="p-7 space-y-5">
+      <div id="alertBox" class="hidden rounded-2xl p-3.5 text-xs font-medium bg-red-50 text-red-700 border border-red-200"></div>
+
+      <div>
+        <label for="idNip" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          ID Petugas / ID_NIP
+        </label>
+        <input
+          id="idNip"
+          type="text"
+          required
+          placeholder="Contoh: OPI-SP-1 atau OPI-PPA-2"
+          class="w-full px-4 py-3.5 rounded-2xl bg-slate-100/80 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59] focus:bg-white transition"
+        />
+      </div>
+
+      <div>
+        <label for="pasword" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          Kata Sandi
+        </label>
+        <input
+          id="pasword"
+          type="password"
+          required
+          placeholder="Masukkan password akun"
+          class="w-full px-4 py-3.5 rounded-2xl bg-slate-100/80 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2C59] focus:bg-white transition"
+        />
+      </div>
+
+      <button
+        id="btnSubmit"
+        type="submit"
+        class="w-full py-3.5 rounded-2xl bg-[#0F2C59] hover:bg-[#173d7a] active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-[#0F2C59]/25 transition flex items-center justify-center gap-2"
+      >
+        <span>Masuk ke Portal OP</span>
+        <span class="px-2 py-0.5 text-[10px] rounded-full bg-[#FDB813] text-[#0F2C59] font-extrabold">2026</span>
+      </button>
+
+      <!-- Tombol Demo Cepat Saat Belajar Lokal -->
+      <div class="pt-3 border-t border-slate-200/80">
+        <p class="text-[11px] text-slate-400 text-center mb-2.5">Uji Tampilan Cepat (Mode Simulasi Jabatan):</p>
+        <div class="grid grid-cols-3 gap-2 text-[11px] font-bold">
+          <button type="button" onclick="demoLogin('PPA')" class="py-2 px-2 rounded-xl bg-blue-50 text-[#0F2C59] hover:bg-blue-100 transition">
+            PPA / Pekarya
+          </button>
+          <button type="button" onclick="demoLogin('Staf Pengamat')" class="py-2 px-2 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 transition">
+            Staf Pengamat
+          </button>
+          <button type="button" onclick="demoLogin('Pimpinan')" class="py-2 px-2 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition">
+            Pimpinan
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://zmkqodxhqhqggyzsbpbqz.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpta2dvZHhocWhxZ3l6c2JwYnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTEwNjUsImV4cCI6MjExMTM2NzA2NX0.FIeE5odbxMRwaK-RSV5xCGjJApqbdIMmJkxQi77j_uI";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycby4JsnK3-OsIyoxdLpZ1FRjAriibJI4BxNtNDPUh2WTFewYenzTagBvD3C1OXBcI-3fsQ/exec";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById("loginForm");
+    const alertBox = document.getElementById("alertBox");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    function showError(msg) {
+      alertBox.textContent = msg;
+      alertBox.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertBox.classList.add("hidden");
+      btnSubmit.disabled = true;
+      btnSubmit.innerHTML = "<span>Memverifikasi Akun...</span>";
+
+      const idNip = document.getElementById("idNip").value.trim();
+      const pasword = document.getElementById("pasword").value.trim();
+
+      try {
+        // 1. Coba login via Supabase
+        const { data, error } = await supabase
+          .from("pegawai")
+          .select("*")
+          .eq("id_nip", idNip)
+          .eq("pasword", pasword)
+          .eq("status", "Aktif")
+          .single();
+
+        if (error || !data) {
+          throw new Error("ID_NIP atau Password tidak sesuai.");
+        }
+
+        localStorage.setItem("bbws_user", JSON.stringify(data));
+
+        // Sinkron ringan ke Google Sheet via GAS
+        fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "syncPegawai", pegawai: data })
+        }).catch(() => {});
+
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        // 2. Fallback jika Supabase terblokir jaringan (Failed to fetch) -> cek via GAS
+        if (String(err.message).includes("Failed to fetch")) {
+          try {
+            const resp = await fetch(GAS_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "loginSheet", id_nip: idNip, pasword })
+            });
+            const resGas = await resp.json();
+            if (resGas.ok && resGas.pegawai) {
+              localStorage.setItem("bbws_user", JSON.stringify(resGas.pegawai));
+              window.location.href = "dashboard.html";
+              return;
+            }
+          } catch (_) {}
+          showError("Koneksi ke Supabase terblokir jaringan lokal. Gunakan tethering HP atau tambahkan action 'loginSheet' di GAS.");
+        } else {
+          showError(err.message);
+        }
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.innerHTML = '<span>Masuk ke Portal OP</span><span class="px-2 py-0.5 text-[10px] rounded-full bg-[#FDB813] text-[#0F2C59] font-extrabold">2026</span>';
+      }
+    });
+
+    // Mode Simulasi untuk menguji tampilan tiap jabatan sebelum online
+    window.demoLogin = function(jabatan) {
+      const sampleUsers = {
+        "PPA": {
+          id_nip: "OPI-PPA-2",
+          nama: "ABDUL MANAN",
+          jabatan: "PPA",
+          ppk: "OP I",
+          daerah_irigasi: "D.I Bening",
+          foto_a_url: "",
+          foto_b_url: "",
+          status: "Aktif"
+        },
+        "Staf Pengamat": {
+          id_nip: "OPI-SP-1",
+          nama: "MARGIANTO",
+          jabatan: "Staf Pengamat",
+          ppk: "OP I",
+          daerah_irigasi: "D.I Bening",
+          foto_a_url: "",
+          foto_b_url: "",
+          status: "Aktif"
+        },
+        "Pimpinan": {
+          id_nip: "BBWS-PIM-1",
+          nama: "KEPALA BIDANG OP",
+          jabatan: "Pimpinan",
+          ppk: "Semua PPK",
+          daerah_irigasi: "Seluruh Daerah Irigasi",
+          foto_a_url: "",
+          foto_b_url: "",
+          status: "Aktif"
+        }
+      };
+      localStorage.setItem("bbws_user", JSON.stringify(sampleUsers[jabatan]));
+      window.location.href = "dashboard.html";
+    };
+  </script>
+</body>
+</html>

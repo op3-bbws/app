@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBWS OP — Portal Manajemen Irigasi BBWS Brantas | Kementerian PUPR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"Inter"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            pupr: {
+              navy: '#0B2347',
+              blue: '#163E7A',
+              royal: '#1D4ED8',
+              gold: '#F59E0B',
+              amber: '#FBBF24',
+            },
+            ios: {
+              bg: '#F2F4F8',
+              card: '#FFFFFF',
+              blue: '#007AFF',
+              green: '#34C759',
+              orange: '#FF9500',
+              red: '#FF3B30',
+              indigo: '#5856D6',
+              teal: '#30B0C7',
+              gray: '#8E8E93',
+            }
+          },
+          boxShadow: {
+            'ios-sm': '0 2px 10px rgba(11, 35, 71, 0.04), 0 1px 2px rgba(11, 35, 71, 0.04)',
+            'ios-md': '0 8px 24px rgba(11, 35, 71, 0.06), 0 2px 6px rgba(11, 35, 71, 0.03)',
+            'ios-lg': '0 20px 45px rgba(11, 35, 71, 0.14), 0 4px 12px rgba(11, 35, 71, 0.06)',
+            'ios-float': '0 12px 32px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #E5E7EB;
+      color: #1C1C1E;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .ios-spring {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+    .ios-spring:active {
+      transform: scale(0.975);
+    }
+
+    .ios-glass {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+    }
+    .ios-glass-dark {
+      background: rgba(11, 35, 71, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    .hero-pupr-bg {
+      background: radial-gradient(115% 130% at 92% 10%, rgba(251, 191, 36, 0.24) 0%, rgba(29, 78, 216, 0) 48%),
+                  radial-gradient(90% 100% at 0% 100%, rgba(14, 165, 233, 0.24) 0%, rgba(11, 35, 71, 0) 55%),
+                  linear-gradient(135deg, #091D3E 0%, #113264 52%, #19488F 100%);
+    }
+
+    .popout-character {
+      filter: drop-shadow(0 16px 20px rgba(4, 14, 34, 0.55));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-card-group:hover .popout-character {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    /* 3D Lucide Icon Styling */
+    .lucide-3d-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.28),
+        0 8px 16px -4px rgba(11, 35, 71, 0.32),
+        0 3px 0 0 rgba(0, 0, 0, 0.14);
+      transform: translateZ(0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .group:hover .lucide-3d-box,
+    .lucide-3d-hover:hover .lucide-3d-box {
+      transform: translateY(-3px) rotateX(8deg);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.32),
+        0 14px 22px -4px rgba(11, 35, 71, 0.38),
+        0 4px 0 0 rgba(0, 0, 0, 0.16);
+    }
+    .lucide-3d-icon {
+      filter: drop-shadow(0 2px 2.5px rgba(0, 0, 0, 0.35));
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .iphone-bezel {
+      box-shadow:
+        0 0 0 3px #2C2C2E,
+        0 0 0 6px #1C1C1E,
+        0 30px 70px -12px rgba(11, 35, 71, 0.38);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans selection:bg-pupr-gold/30 selection:text-pupr-navy">
+
+  <!-- TOP DEMO / SYSTEM BAR -->
+  <header class="sticky top-0 z-50 ios-glass border-b border-black/10 px-4 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5">
+        <div class="lucide-3d-box w-9 h-9 rounded-xl bg-gradient-to-b from-[#163E7A] to-[#0B2347] border border-pupr-gold/40">
+          <i data-lucide="layers-3" class="lucide-3d-icon w-4 h-4 text-pupr-amber"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs sm:text-sm font-bold text-slate-900 tracking-tight">BBWS OP Sistem Terpadu</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200/70">
+              iOS Light • Lucide 3D
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Kementerian PUPR • Supabase + Google Apps Script + IndexedDB</p>
+        </div>
+      </div>
+
+      <!-- Segmented Control: Desktop vs Mobile iPhone Preview -->
+      <div class="flex items-center bg-slate-200/85 p-1 rounded-full border border-black/5 shadow-inner">
+        <button id="btnModeDesktop" onclick="setPreviewMode('desktop')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm">
+          <i data-lucide="monitor" class="w-3.5 h-3.5 text-pupr-navy"></i>
+          <span>Mode Desktop</span>
+        </button>
+        <button id="btnModeMobile" onclick="setPreviewMode('mobile')" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-ios-blue"></i>
+          <span>Mode Layar HP (iOS)</span>
+        </button>
+      </div>
+
+      <!-- Quick Actions: Sync Queue + Upload Pop-out Photo -->
+      <div class="flex items-center gap-2">
+        <button onclick="flushOfflineQueueToDrive()" id="btnSyncQueue" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+          <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-emerald-100"></i>
+          <span id="queueCounterLabel">Antre: 0</span>
+        </button>
+
+        <label for="popoutUploadInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pupr-navy hover:bg-pupr-blue text-white text-xs font-semibold shadow-sm transition active:scale-95">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5 text-pupr-amber"></i>
+          <span class="hidden md:inline">Foto Pop-Out (Foto_A)</span>
+          <span class="md:hidden">Foto_A</span>
+        </label>
+        <input id="popoutUploadInput" type="file" accept="image/png,image/webp" class="hidden" onchange="handleMasterPhotoUpload(event, 'foto_a', 'foto_a_url')" />
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT WRAPPER -->
+  <main id="viewportStage" class="flex-1 flex justify-center items-start transition-all duration-500">
+
+    <!-- =====================================================================
+         1. DESKTOP VIEW CONTAINER
+         ===================================================================== -->
+    <div id="desktopView" class="w-full max-w-[1440px] min-h-[calc(100vh-53px)] bg-ios-bg flex flex-col lg:flex-row shadow-xl">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="hidden lg:flex lg:w-[276px] lg:shrink-0 flex-col justify-between ios-glass border-r border-black/[0.07] p-5 sticky top-[53px] h-[calc(100vh-53px)]">
+        <div>
+          <!-- Official Logo Header -->
+          <div class="flex items-center gap-3 px-2 pt-1 pb-6 border-b border-black/[0.06]">
+            <div class="lucide-3d-box relative w-11 h-11 rounded-2xl bg-gradient-to-b from-[#1D4ED8] via-[#163E7A] to-[#091D3E] border border-pupr-gold/40 shrink-0">
+              <i data-lucide="waves" class="lucide-3d-icon w-5 h-5 text-pupr-amber"></i>
+              <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-ios-green border-2 border-white"></span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-extrabold text-[17px] tracking-tight text-pupr-navy">BBWS</span>
+                <span class="font-display font-extrabold text-[17px] tracking-tight text-pupr-gold">OP</span>
+              </div>
+              <p class="text-[11px] font-semibold text-slate-500 truncate">Kementerian PUPR • 2026</p>
+              <p id="sidebarWilayah" class="text-[10.5px] font-semibold text-blue-600 truncate">OP I • D.I Bening</p>
+            </div>
+          </div>
+
+          <!-- Dynamic RBAC Navigation Menu -->
+          <div class="mt-5">
+            <p class="px-3 mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Menu Hak Akses Jabatan</p>
+            <nav id="desktopNav" class="space-y-1.5"></nav>
+          </div>
+        </div>
+
+        <!-- Bottom Server Clock & Logout -->
+        <div class="space-y-2.5">
+          <div class="rounded-[22px] hero-pupr-bg p-4 text-white shadow-ios-md border border-white/15 relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-20 h-20 rounded-full bg-pupr-gold/15 blur-xl"></div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold tracking-widest uppercase text-blue-200/90">WAKTU SERVER WIB</span>
+              <span id="desktopNetLabel" class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                ONLINE
+              </span>
+            </div>
+            <div id="desktopClockTime" class="font-display text-3xl font-extrabold tracking-tight text-pupr-amber tabular-nums leading-tight">
+              08.23
+            </div>
+            <div id="desktopClockDate" class="text-[11px] font-medium text-blue-100/85 mt-0.5">
+              Sabtu, 28 Nov 2026
+            </div>
+          </div>
+
+          <button onclick="logoutUser()" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold text-red-600 bg-red-50/90 hover:bg-red-100 transition flex items-center justify-center gap-2">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Keluar Sesi</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN DESKTOP CONTENT AREA -->
+      <div class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-6 pb-16">
+        <div class="max-w-5xl mx-auto space-y-7">
+
+          <!-- Top Context & Profile Pill Bar (Foto_B) -->
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="topJabatanBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-pupr-navy text-xs font-bold shadow-ios-sm border border-black/[0.05]">
+                <span class="w-2 h-2 rounded-full bg-ios-blue"></span>
+                Staf Pengamat
+              </span>
+              <span id="topWilayahInfo" class="text-xs font-semibold text-slate-500">OP I • D.I Bening</span>
+            </div>
+
+            <!-- iOS User Profile Capsule (Klik untuk ganti Foto_B Profil) -->
+            <div class="flex items-center gap-2">
+              <label for="profileBUploadInput" title="Klik untuk ganti Foto Profil Kepegawaian (Foto_B)" class="cursor-pointer ios-spring flex items-center gap-3 bg-white hover:bg-slate-50 pl-4 pr-2 py-1.5 rounded-full shadow-ios-sm border border-black/[0.06]">
+                <div class="text-right">
+                  <p id="navUserName" class="text-xs font-extrabold text-slate-900 leading-tight tracking-tight">MARGIANTO</p>
+                  <p id="navUserNip" class="text-[10.5px] font-semibold text-slate-500">OPI-SP-1 • Klik ganti Foto_B</p>
+                </div>
+                <div class="relative w-9 h-9 rounded-full bg-gradient-to-br from-pupr-navy to-pupr-blue flex items-center justify-center text-pupr-amber font-extrabold text-xs shadow-inner ring-2 ring-pupr-gold/50 overflow-hidden">
+                  <img id="navAvatarImg" src="" alt="Foto Profil B" class="hidden w-full h-full object-cover rounded-full" />
+                  <span id="navAvatarInitials">MG</span>
+                  <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-ios-green ring-2 ring-white"></span>
+                </div>
+              </label>
+              <input id="profileBUploadInput" type="file" accept="image/*" class="hidden" onchange="handleMasterPhotoUpload(event, 'foto_b', 'foto_b_url')" />
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               HERO CARD WITH 3D POP-OUT EMPLOYEE PORTRAIT (Foto_A)
+               =============================================================== -->
+          <section class="relative pt-6 sm:pt-8">
+            <div class="hero-card-group hero-pupr-bg rounded-[30px] p-6 sm:p-8 lg:px-10 lg:py-9 text-white shadow-ios-lg border border-white/15 relative overflow-visible">
+
+              <div class="absolute inset-0 rounded-[30px] overflow-hidden pointer-events-none">
+                <svg class="absolute bottom-0 left-0 w-full h-32 opacity-15" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                  <path fill="#FBBF24" d="M0,192L60,186.7C120,181,240,171,360,181.3C480,192,600,224,720,218.7C840,213,960,171,1080,160C1200,149,1320,171,1380,181.3L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+                </svg>
+                <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-blue-400/15 blur-3xl"></div>
+              </div>
+
+              <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7 lg:col-span-8 space-y-4">
+                  <div class="inline-flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 backdrop-blur-md border border-white/15 text-[11px] font-bold tracking-wide text-pupr-amber">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                      OFFICIAL SYSTEM PUPR
+                    </span>
+                    <span id="heroNetBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/30 text-[11px] font-bold text-emerald-300">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      CONNECTED
+                    </span>
+                  </div>
+
+                  <div>
+                    <h1 class="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight">
+                      Selamat Datang, <span id="heroUserName" class="text-pupr-amber">Margianto.</span>
+                    </h1>
+                    <p id="heroRoleDesc" class="mt-2.5 text-sm sm:text-[15px] text-blue-100/90 leading-relaxed max-w-xl font-normal">
+                      Portal Manajemen Operasi & Pemeliharaan Irigasi. Lakukan presensi berjenjang (<span class="text-pupr-amber font-semibold">0% • 50% • 100%</span>) dan pantau kinerja wilayah kerja secara digital.
+                    </p>
+                  </div>
+
+                  <div class="pt-1 flex flex-wrap items-center gap-2.5 text-xs">
+                    <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+                      <i data-lucide="map-pin" class="w-4 h-4 text-pupr-amber"></i>
+                      <span class="text-blue-100">D.I: <strong id="heroDiText" class="text-white">D.I Bening</strong> (<span id="heroPpkText">OP I</span>)</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10">
+                      <i data-lucide="id-card" class="w-4 h-4 text-emerald-300"></i>
+                      <span class="text-blue-100">ID_NIP: <strong id="heroNipText" class="text-white">OPI-SP-1</strong></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right 3D POP-OUT EMPLOYEE PORTRAIT (Foto_A PNG/WebP) -->
+                <div class="md:col-span-5 lg:col-span-4 flex flex-col items-center justify-end relative">
+                  <div class="relative w-48 h-48 sm:w-52 sm:h-52 flex items-end justify-center -mt-12 sm:-mt-16">
+                    <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-pupr-amber via-pupr-gold to-amber-600 p-1 shadow-xl relative">
+                      <div class="w-full h-full rounded-full bg-gradient-to-b from-blue-900/60 to-pupr-navy/90 overflow-hidden relative">
+                        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#FBBF24 1px, transparent 1px); background-size: 10px 10px;"></div>
+                      </div>
+                    </div>
+
+                    <div class="absolute inset-x-0 bottom-1 flex justify-center items-end pointer-events-none">
+                      <img id="desktopPopoutCustomImg" src="" alt="Foto Pegawai Pop-Out" class="hidden popout-character w-48 h-56 sm:w-52 sm:h-60 object-contain object-bottom" />
+
+                      <svg id="desktopPopoutDefaultSvg" class="popout-character w-48 h-56 sm:w-52 sm:h-60 overflow-visible" viewBox="0 0 240 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="skinGrad" x1="120" y1="68" x2="120" y2="155" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#F6C6A5"/>
+                            <stop offset="1" stop-color="#E2A47E"/>
+                          </linearGradient>
+                          <linearGradient id="jacketGrad" x1="120" y1="145" x2="120" y2="265" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#133873"/>
+                            <stop offset="1" stop-color="#091D3E"/>
+                          </linearGradient>
+                          <linearGradient id="helmetGrad" x1="120" y1="16" x2="120" y2="82" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FDE047"/>
+                            <stop offset="0.55" stop-color="#F59E0B"/>
+                            <stop offset="1" stop-color="#D97706"/>
+                          </linearGradient>
+                          <clipPath id="bottomRoundClip">
+                            <path d="M24 140C24 85 65 10 120 10C175 10 216 85 216 140V182C216 226.183 173.019 262 120 262C66.9807 262 24 226.183 24 182V140Z"/>
+                          </clipPath>
+                        </defs>
+                        <g clip-path="url(#bottomRoundClip)">
+                          <path d="M36 258C38 202 68 166 120 166C172 166 202 202 204 258H36Z" fill="url(#jacketGrad)"/>
+                          <path d="M56 196L74 178L86 258H64L56 196Z" fill="#F59E0B"/>
+                          <path d="M184 196L166 178L154 258H176L184 196Z" fill="#F59E0B"/>
+                          <path d="M98 166L120 202L142 166H98Z" fill="#F8FAFC"/>
+                          <path d="M115 178H125L128 228L120 238L112 228L115 178Z" fill="#0B2347"/>
+                        </g>
+                        <path d="M104 136H136V170C136 177 128 182 120 182C112 182 104 177 104 170V136Z" fill="#DDA07A"/>
+                        <circle cx="82" cy="106" r="10" fill="#E5A984"/>
+                        <circle cx="158" cy="106" r="10" fill="#E5A984"/>
+                        <rect x="84" y="64" width="72" height="84" rx="36" fill="url(#skinGrad)"/>
+                        <path d="M97 96C101 93 107 93 111 96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M129 96C133 93 139 93 143 96" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="104" cy="105" r="4" fill="#1E293B"/>
+                        <circle cx="136" cy="105" r="4" fill="#1E293B"/>
+                        <path d="M120 106V117L116 119" stroke="#C98763" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M108 128C112 134 128 134 132 128" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M72 72C72 41 93 20 120 20C147 20 168 41 168 72H72Z" fill="url(#helmetGrad)"/>
+                        <path d="M64 71C64 67.5 89 65 120 65C151 65 176 67.5 176 71C176 75 151 77 120 77C89 77 64 75 64 71Z" fill="#B45309"/>
+                        <rect x="111" y="38" width="18" height="18" rx="4" fill="#0B2347"/>
+                        <path d="M115 42H120V47H115V42ZM121 42H125V47H121V42ZM115 48H120V52H115V48Z" fill="#FBBF24"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <label for="popoutUploadInput" class="mt-2 cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pupr-amber hover:bg-yellow-300 text-pupr-navy font-extrabold text-[11px] shadow-md transition active:scale-95">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Upload Foto_A (.PNG / .WEBP)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               PROGRES PRESENSI HARIAN (0% -> 50% -> 100% + KETERANGAN + KIRIM)
+               =============================================================== -->
+          <section class="bg-white rounded-[28px] p-5 sm:p-7 shadow-ios-md border border-black/[0.05] space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/[0.06]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="font-display text-lg sm:text-[19px] font-extrabold text-slate-900 tracking-tight">
+                    Progres Presensi Harian (Berjenjang)
+                  </h2>
+                  <span id="overallAttendanceBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-ios-blue">
+                    0/3 Tahap
+                  </span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5 flex items-center gap-1.5">
+                  <i data-lucide="camera" class="w-3.5 h-3.5 text-ios-blue shrink-0"></i>
+                  <span>Kamera langsung ber-watermark + antrean lokal IndexedDB (Slot 1, 2, 3) sebelum ke Drive `lh3`</span>
+                </p>
+              </div>
+
+              <button onclick="openCameraModal()" class="lucide-3d-hover ios-spring inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-full bg-pupr-navy hover:bg-pupr-blue text-white text-xs sm:text-[13px] font-bold shadow-md shrink-0">
+                <span class="lucide-3d-box w-6 h-6 rounded-lg bg-gradient-to-b from-amber-300 to-amber-500 text-pupr-navy">
+                  <i data-lucide="camera" class="lucide-3d-icon w-3.5 h-3.5"></i>
+                </span>
+                <span>Buka Kamera Absensi</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-white/80"></i>
+              </button>
+            </div>
+
+            <!-- Linear Progress Track -->
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden p-0.5">
+              <div id="attendanceProgressBar" class="h-full bg-gradient-to-r from-ios-blue via-ios-orange to-ios-green rounded-full transition-all duration-500" style="width: 6%;"></div>
+            </div>
+
+            <!-- 3 Tiered Stage Cards (Slot 1: 0%, Slot 2: 50%, Slot 3: 100%) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Slot 1: 0% -->
+              <div onclick="openCameraModal(1)" class="ios-spring cursor-pointer rounded-2xl p-4 bg-blue-50/75 border border-blue-200/80 hover:border-ios-blue flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-ios-blue">SLOT 1 • PAGI (0%)</span>
+                  <h3 class="font-bold text-sm text-slate-900 mt-1 truncate">Mulai Kerja & Titik Peta</h3>
+                  <p id="stageStatus1" class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                    <i id="stageIcon1" data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                    <span>Kosong • Lokal DB Slot 1</span>
+                  </p>
+                </div>
+                <div class="lucide-3d-box w-12 h-12 rounded-2xl bg-gradient-to-b from-[#3395FF] to-[#0062CC] text-white font-display font-extrabold text-xs shrink-0">
+                  <span id="stageBadge1" class="lucide-3d-icon">0%</span>
+                </div>
+              </div>
+
+              <!-- Slot 2: 50% -->
+              <div onclick="openCameraModal(2)" class="ios-spring cursor-pointer rounded-2xl p-4 bg-amber-50/70 border border-amber-200/80 hover:border-ios-orange flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-amber-600">SLOT 2 • SIANG (50%)</span>
+                  <h3 class="font-bold text-sm text-slate-900 mt-1 truncate">Proses Pekerjaan</h3>
+                  <p id="stageStatus2" class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                    <i id="stageIcon2" data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                    <span>Menunggu foto 0%</span>
+                  </p>
+                </div>
+                <div class="lucide-3d-box w-12 h-12 rounded-2xl bg-gradient-to-b from-[#FFB340] to-[#E67E00] text-white font-display font-extrabold text-xs shrink-0">
+                  <span id="stageBadge2" class="lucide-3d-icon">50%</span>
+                </div>
+              </div>
+
+              <!-- Slot 3: 100% -->
+              <div onclick="openCameraModal(3)" class="ios-spring cursor-pointer rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200/80 hover:border-ios-green flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-700">SLOT 3 • SORE (100%)</span>
+                  <h3 class="font-bold text-sm text-slate-900 mt-1 truncate">Selesai & Kirim Form</h3>
+                  <p id="stageStatus3" class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                    <i id="stageIcon3" data-lucide="clock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                    <span>Menunggu foto 50%</span>
+                  </p>
+                </div>
+                <div class="lucide-3d-box w-12 h-12 rounded-2xl bg-gradient-to-b from-[#4CD964] to-[#248A3D] text-white font-display font-extrabold text-xs shrink-0">
+                  <span id="stageBadge3" class="lucide-3d-icon">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Keterangan & Kirim (Aktif setelah Foto 100% diambil) -->
+            <div id="finalReportBox" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="flex-1">
+                <label for="keteranganLaporan" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Keterangan Hasil Kerja Harian (Aktif Setelah Foto 100%)
+                </label>
+                <input
+                  id="keteranganLaporan"
+                  type="text"
+                  disabled
+                  placeholder="Selesaikan foto 0%, 50%, dan 100% terlebih dahulu untuk mengisi keterangan..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-800 disabled:bg-slate-100 disabled:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pupr-navy"
+                />
+              </div>
+              <button
+                id="btnKirimLaporan"
+                onclick="submitFinalAttendance()"
+                disabled
+                class="sm:mt-5 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2 shrink-0"
+              >
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span>Kirim Laporan</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               LAYANAN DIGITAL OP — DYNAMIC ROLE GRID WITH 3D LUCIDE ICONS
+               =============================================================== -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-5 rounded-full bg-pupr-gold"></span>
+                <h2 class="font-display text-lg font-extrabold text-slate-900 tracking-tight">Layanan Digital OP</h2>
+              </div>
+              <span id="modulCountLabel" class="text-xs font-medium text-slate-500">Menu Sesuai Jabatan</span>
+            </div>
+
+            <div id="desktopAppGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         2. MOBILE iOS VIEW CONTAINER (iPhone 15 Pro Frame)
+         ===================================================================== -->
+    <div id="mobileView" class="hidden w-full py-6 px-3 flex flex-col items-center justify-center">
+      <div class="mb-3 text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 text-slate-700 text-xs font-semibold shadow-sm border border-black/5">
+          <span class="w-2 h-2 rounded-full bg-ios-green"></span>
+          Simulasi Layar HP (iOS App Experience)
+        </span>
+      </div>
+
+      <div class="iphone-bezel w-full max-w-[398px] h-[820px] bg-ios-bg rounded-[52px] relative overflow-hidden flex flex-col border-[6px] border-[#1C1C1E]">
+        <!-- Status Bar + Dynamic Island -->
+        <div class="sticky top-0 z-30 ios-glass px-6 pt-3 pb-2 flex items-center justify-between text-[12px] font-bold text-slate-900 select-none">
+          <span id="mobileStatusTime" class="tabular-nums tracking-tight">08.23</span>
+          <div class="w-28 h-7 bg-black rounded-full flex items-center justify-between px-2.5 shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[9.5px] font-semibold text-white/90 tracking-tight">BBWS OP Live</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#1a1a2e] border border-white/15"></span>
+          </div>
+          <div class="flex items-center gap-1.5 text-slate-900">
+            <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+            <div class="w-5 h-2.5 rounded-[3px] border border-slate-900 p-[1px] flex items-center">
+              <div class="w-full h-full bg-slate-900 rounded-[1.5px]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Scrollable Content -->
+        <div class="flex-1 overflow-y-auto no-scrollbar px-4 pt-2 pb-28 space-y-5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="lucide-3d-box w-9 h-9 rounded-xl bg-gradient-to-b from-[#163E7A] to-[#0B2347] border border-pupr-gold/40">
+                <i data-lucide="waves" class="lucide-3d-icon w-4 h-4 text-pupr-amber"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="font-display font-extrabold text-sm text-pupr-navy">BBWS</span>
+                  <span class="font-display font-extrabold text-sm text-pupr-gold">OP</span>
+                </div>
+                <p id="mobSubWilayah" class="text-[10.5px] font-semibold text-slate-500">OP I • D.I Bening</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full shadow-ios-sm border border-black/[0.05]">
+              <div class="text-right">
+                <p class="text-[9px] font-bold text-slate-400 uppercase leading-none">WIB</p>
+                <p id="mobileClockTime" class="text-xs font-extrabold text-pupr-navy tabular-nums leading-tight">08.23</p>
+              </div>
+              <button onclick="openProfileSheet()" id="mobAvatarBadge" class="w-7 h-7 rounded-full bg-pupr-navy text-pupr-amber font-bold text-[10px] flex items-center justify-center ring-2 ring-pupr-gold/50">
+                MG
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Hero Card -->
+          <div class="pt-5">
+            <div class="hero-pupr-bg rounded-[26px] p-4 text-white shadow-ios-lg border border-white/15 relative">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex-1 min-w-0 pr-1">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[9.5px] font-bold text-pupr-amber">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    PUPR • CONNECTED
+                  </span>
+                  <h2 class="mt-2 font-display text-lg font-extrabold leading-snug">
+                    Halo, <span id="mobHeroName" class="text-pupr-amber">Margianto</span>
+                  </h2>
+                  <p id="mobHeroRole" class="text-[11px] text-blue-100/90 leading-relaxed mt-0.5">
+                    Staf Pengamat • OPI-SP-1
+                  </p>
+                </div>
+
+                <div class="relative w-24 h-28 shrink-0 flex items-end justify-center -mt-9">
+                  <div class="w-20 h-20 rounded-full bg-gradient-to-b from-pupr-amber to-amber-600 p-0.5 shadow-md">
+                    <div class="w-full h-full rounded-full bg-pupr-navy/90"></div>
+                  </div>
+                  <img id="mobilePopoutCustomImg" src="" alt="Popout Mobile" class="hidden popout-character absolute bottom-0 w-24 h-28 object-contain object-bottom" />
+                  <svg id="mobilePopoutDefaultSvg" class="popout-character absolute bottom-0 w-24 h-28 overflow-visible" viewBox="0 0 240 270" fill="none">
+                    <path d="M36 258C38 202 68 166 120 166C172 166 202 202 204 258H36Z" fill="#133873"/>
+                    <path d="M56 196L74 178L86 258H64L56 196Z" fill="#F59E0B"/>
+                    <path d="M184 196L166 178L154 258H176L184 196Z" fill="#F59E0B"/>
+                    <path d="M98 166L120 202L142 166H98Z" fill="#F8FAFC"/>
+                    <rect x="84" y="64" width="72" height="84" rx="36" fill="#F3BE9B"/>
+                    <circle cx="104" cy="105" r="4" fill="#1E293B"/>
+                    <circle cx="136" cy="105" r="4" fill="#1E293B"/>
+                    <path d="M108 128C112 134 128 134 132 128" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M72 72C72 41 93 20 120 20C147 20 168 41 168 72H72Z" fill="#F59E0B"/>
+                    <path d="M64 71C64 67.5 89 65 120 65C151 65 176 67.5 176 71C176 75 151 77 120 77C89 77 64 75 64 71Z" fill="#B45309"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between">
+                <span class="text-[10px] text-blue-200">Foto Pop-Out (.PNG/.WEBP)</span>
+                <label for="popoutUploadInput" class="cursor-pointer px-2.5 py-1 rounded-full bg-pupr-amber text-pupr-navy font-extrabold text-[10px]">
+                  Ganti Foto_A
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Presensi Berjenjang -->
+          <div class="bg-white rounded-[24px] p-4 shadow-ios-sm border border-black/[0.05] space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-extrabold text-sm text-slate-900">Presensi Berjenjang</h3>
+                <p class="text-[10.5px] text-slate-500">Slot 1 (0%) • Slot 2 (50%) • Slot 3 (100%)</p>
+              </div>
+              <button onclick="openCameraModal()" class="ios-spring px-3 py-1.5 rounded-full bg-pupr-navy text-white text-[11px] font-bold flex items-center gap-1 shadow-sm">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-pupr-amber"></i>
+                <span>Absen</span>
+              </button>
+            </div>
+
+            <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 snap-x">
+              <div onclick="openCameraModal(1)" class="snap-start shrink-0 w-[205px] rounded-2xl p-3 bg-blue-50/80 border border-blue-200/80 flex items-center justify-between">
+                <div>
+                  <span class="text-[9.5px] font-extrabold text-ios-blue">SLOT 1 • PAGI</span>
+                  <p class="text-xs font-bold text-slate-900 mt-0.5">Mulai Kerja</p>
+                  <p id="mobStage1Text" class="text-[10px] text-slate-500 mt-0.5">Belum foto</p>
+                </div>
+                <span id="mobStage1Badge" class="w-9 h-9 rounded-xl bg-ios-blue text-white font-extrabold text-[11px] flex items-center justify-center">0%</span>
+              </div>
+
+              <div onclick="openCameraModal(2)" class="snap-start shrink-0 w-[205px] rounded-2xl p-3 bg-amber-50/80 border border-amber-200/80 flex items-center justify-between">
+                <div>
+                  <span class="text-[9.5px] font-extrabold text-amber-600">SLOT 2 • SIANG</span>
+                  <p class="text-xs font-bold text-slate-900 mt-0.5">Proses Kerja</p>
+                  <p id="mobStage2Text" class="text-[10px] text-slate-500 mt-0.5">Menunggu 0%</p>
+                </div>
+                <span id="mobStage2Badge" class="w-9 h-9 rounded-xl bg-ios-orange text-white font-extrabold text-[11px] flex items-center justify-center">50%</span>
+              </div>
+
+              <div onclick="openCameraModal(3)" class="snap-start shrink-0 w-[205px] rounded-2xl p-3 bg-emerald-50/80 border border-emerald-200/80 flex items-center justify-between">
+                <div>
+                  <span class="text-[9.5px] font-extrabold text-emerald-700">SLOT 3 • SORE</span>
+                  <p class="text-xs font-bold text-slate-900 mt-0.5">Selesai Kerja</p>
+                  <p id="mobStage3Text" class="text-[10px] text-slate-500 mt-0.5">Menunggu 50%</p>
+                </div>
+                <span id="mobStage3Badge" class="w-9 h-9 rounded-xl bg-ios-green text-white font-extrabold text-[11px] flex items-center justify-center">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile App Grid -->
+          <div id="mobileAppGrid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Mobile Bottom Bar -->
+        <div class="absolute bottom-3 inset-x-3 z-30">
+          <nav class="ios-glass rounded-[28px] px-2 py-2 shadow-ios-float border border-black/10 flex items-center justify-around">
+            <button onclick="showToast('Dashboard aktif')" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-pupr-navy font-bold">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-ios-blue"></i>
+              <span class="text-[9.5px]">Dashboard</span>
+            </button>
+            <button onclick="openCameraModal()" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-slate-500">
+              <i data-lucide="camera" class="w-5 h-5"></i>
+              <span class="text-[9.5px] font-semibold">Presensi</span>
+            </button>
+            <button onclick="openModuleDetail('Tugas')" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-slate-500">
+              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+              <span class="text-[9.5px] font-semibold">Tugas</span>
+            </button>
+            <button onclick="openModuleDetail('Maps')" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-slate-500">
+              <i data-lucide="map-pinned" class="w-5 h-5"></i>
+              <span class="text-[9.5px] font-semibold">Maps</span>
+            </button>
+            <button onclick="openProfileSheet()" class="flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-slate-500">
+              <i data-lucide="user-circle" class="w-5 h-5"></i>
+              <span class="text-[9.5px] font-semibold">Profil</span>
+            </button>
+          </nav>
+          <div class="w-32 h-1 bg-slate-900/80 rounded-full mx-auto mt-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: KAMERA LANGSUNG + WATERMARK CANVAS + LOKAL INDEXEDDB
+       ======================================================================= -->
+  <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md">
+    <div class="bg-white w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl border border-white/20">
+      <div class="px-5 py-4 bg-pupr-navy text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-pupr-amber">Anti-Galeri • Watermark Otomatis</span>
+          <h3 id="cameraModalTitle" class="font-display font-extrabold text-base">Kamera Absensi • Slot 1 (0%)</h3>
+        </div>
+        <button onclick="closeCameraModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="relative aspect-[4/3] rounded-2xl bg-slate-900 overflow-hidden border border-slate-200 flex items-center justify-center">
+          <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+          <canvas id="watermarkCanvas" class="hidden"></canvas>
+          <div id="cameraFallbackOverlay" class="text-center text-xs text-slate-300 px-4 space-y-1">
+            <i data-lucide="video" class="w-8 h-8 mx-auto text-pupr-amber"></i>
+            <p class="font-semibold">Mengaktifkan kamera perangkat & GPS...</p>
+            <p class="text-[10.5px] text-slate-400">Jika kamera tidak tersedia di PC, mode tangkap canvas otomatis siap.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="selectCameraStage(1)" id="camBtn1" class="py-2 rounded-xl text-xs font-bold bg-ios-blue text-white">Slot 1 (0%)</button>
+          <button onclick="selectCameraStage(2)" id="camBtn2" class="py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Slot 2 (50%)</button>
+          <button onclick="selectCameraStage(3)" id="camBtn3" class="py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Slot 3 (100%)</button>
+        </div>
+
+        <button onclick="captureWatermarkedPhoto()" class="ios-spring w-full py-3.5 rounded-full bg-gradient-to-r from-pupr-navy to-pupr-blue text-white font-display font-extrabold text-sm shadow-lg flex items-center justify-center gap-2">
+          <i data-lucide="aperture" class="w-4 h-4 text-pupr-amber"></i>
+          <span>Jepret Watermark & Simpan ke Lokal DB</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: DETAIL MODUL / PROFIL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md">
+    <div class="bg-white w-full max-w-md rounded-[30px] p-6 shadow-2xl border border-black/5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="detailBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-ios-blue uppercase">MODUL OP</span>
+          <h3 id="detailTitle" class="mt-1 font-display text-xl font-extrabold text-slate-900">Judul Modul</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detailBody" class="text-sm text-slate-600 leading-relaxed space-y-3"></div>
+      <button onclick="closeDetailModal()" class="ios-spring w-full py-3 rounded-full bg-pupr-navy text-white font-bold text-xs">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- iOS TOAST -->
+  <div id="iosToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="ios-glass-dark text-white px-4 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-2 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-pupr-amber"></span>
+      <span id="iosToastMsg">Notifikasi Sistem</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://zmkqodxhqhqggyzsbpbqz.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpta2dvZHhocWhxZ3l6c2JwYnF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3OTEwNjUsImV4cCI6MjExMTM2NzA2NX0.FIeE5odbxMRwaK-RSV5xCGjJApqbdIMmJkxQi77j_uI";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycby4JsnK3-OsIyoxdLpZ1FRjAriibJI4BxNtNDPUh2WTFewYenzTagBvD3C1OXBcI-3fsQ/exec";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // 1. Ambil User dari localStorage ('bbws_user') atau fallback sampel
+    const savedUser = localStorage.getItem("bbws_user");
+    let currentUser = savedUser
+      ? JSON.parse(savedUser)
+      : {
+          id_nip: "OPI-SP-1",
+          nama: "MARGIANTO",
+          jabatan: "Staf Pengamat",
+          ppk: "OP I",
+          daerah_irigasi: "D.I Bening",
+          foto_a_url: "",
+          foto_b_url: "",
+          status: "Aktif"
+        };
+
+    const jabatanLower = String(currentUser.jabatan || "").toLowerCase();
+    const isStaf = jabatanLower.includes("staf");
+    const isAdminOrPimpinan = jabatanLower.includes("admin") || jabatanLower.includes("pimpinan");
+    const roleGroup = isAdminOrPimpinan ? "admin" : isStaf ? "staf" : "ppa";
+
+    // Render Identitas User ke UI
+    function applyUserProfile(u) {
+      const initials = (u.nama || "PU")
+        .split(" ")
+        .slice(0, 2)
+        .map(w => w[0] || "")
+        .join("")
+        .toUpperCase();
+
+      document.getElementById("topJabatanBadge").innerHTML = `<span class="w-2 h-2 rounded-full bg-ios-blue"></span>${u.jabatan || "Petugas"}`;
+      document.getElementById("topWilayahInfo").textContent = `${u.ppk || "-"} • ${u.daerah_irigasi || "-"}`;
+      document.getElementById("sidebarWilayah").textContent = `${u.ppk || "BBWS"} • ${u.daerah_irigasi || "2026"}`;
+      document.getElementById("mobSubWilayah").textContent = `${u.ppk || "-"} • ${u.daerah_irigasi || "-"}`;
+
+      document.getElementById("navUserName").textContent = u.nama || "Pegawai";
+      document.getElementById("navUserNip").textContent = `${u.id_nip || "-"} • Ganti Foto_B`;
+      document.getElementById("navAvatarInitials").textContent = initials;
+      document.getElementById("mobAvatarBadge").textContent = initials;
+
+      document.getElementById("heroUserName").textContent = `${u.nama || "Rekan PUPR"}.`;
+      document.getElementById("mobHeroName").textContent = u.nama || "Rekan PUPR";
+      document.getElementById("mobHeroRole").textContent = `${u.jabatan || "Petugas"} • ${u.id_nip || "-"}`;
+      document.getElementById("heroDiText").textContent = u.daerah_irigasi || "-";
+      document.getElementById("heroPpkText").textContent = u.ppk || "-";
+      document.getElementById("heroNipText").textContent = u.id_nip || "-";
+
+      if (u.foto_a_url) {
+        ["desktopPopoutCustomImg", "mobilePopoutCustomImg"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.src = u.foto_a_url; el.classList.remove("hidden"); }
+        });
+        ["desktopPopoutDefaultSvg", "mobilePopoutDefaultSvg"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+      }
+
+      if (u.foto_b_url) {
+        const navImg = document.getElementById("navAvatarImg");
+        const navInit = document.getElementById("navAvatarInitials");
+        if (navImg && navInit) {
+          navImg.src = u.foto_b_url;
+          navImg.classList.remove("hidden");
+          navInit.classList.add("hidden");
+        }
+      }
+    }
+    applyUserProfile(currentUser);
+
+    // 2. Menu Dinamis Sesuai Hak Akses Jabatan + Ikon Lucide 3D
+    const menuCatalog = [
+      {
+        id: "Dashboard",
+        label: "Dashboard",
+        sub: "Ringkasan & Profil",
+        icon: "layout-grid",
+        grad: "from-[#007AFF] to-[#0051B8]",
+        badge: "",
+        roles: ["ppa", "staf", "admin"],
+        action: () => openModuleDetail("Dashboard")
+      },
+      {
+        id: "E-Presensi",
+        label: "E-Presensi",
+        sub: "Foto 0% • 50% • 100%",
+        icon: "camera",
+        grad: "from-[#5856D6] to-[#3634A3]",
+        badge: "WAJIB",
+        roles: ["ppa", "staf", "admin"],
+        action: () => window.openCameraModal()
+      },
+      {
+        id: "Tugas",
+        label: isStaf ? "Tugas & Instruksi D.I" : "Tugas Saya",
+        sub: isStaf ? "Beri tugas anggota D.I" : "Tugas dari Staf Pengamat",
+        icon: "clipboard-check",
+        grad: "from-[#FF9500] to-[#CC6E00]",
+        badge: isStaf ? "D.I" : "",
+        roles: ["ppa", "staf", "admin"],
+        action: () => openModuleDetail("Tugas")
+      },
+      {
+        id: "Verifikasi",
+        label: "Verifikasi Absen/Tugas",
+        sub: "Validasi PPA & Pekarya D.I",
+        icon: "shield-check",
+        grad: "from-[#34C759] to-[#1E7E34]",
+        badge: "STAF",
+        roles: ["staf", "admin"],
+        action: () => openModuleDetail("Verifikasi")
+      },
+      {
+        id: "Raport",
+        label: isStaf || isAdminOrPimpinan ? "E-Raport Sendiri & D.I" : "E-Raport Saya",
+        sub: isStaf ? "Rekap pribadi & anggota D.I" : "Rekap kinerja pribadi",
+        icon: "bar-chart-3",
+        grad: "from-[#10B981] to-[#047857]",
+        badge: "",
+        roles: ["ppa", "staf", "admin"],
+        action: () => openModuleDetail("Raport")
+      },
+      {
+        id: "Maps",
+        label: isAdminOrPimpinan ? "Maps Sebaran & Aset" : isStaf ? "Maps Wilayah D.I" : "Maps Lokasi Saya",
+        sub: isAdminOrPimpinan ? "Semua pegawai, pintu & ruas" : isStaf ? "Pegawai foto 0%, pintu & ruas D.I" : "Posisi lokasi sendiri",
+        icon: "map-pinned",
+        grad: "from-[#FF5E3A] to-[#C92A0A]",
+        badge: "LIVE",
+        roles: ["ppa", "staf", "admin"],
+        action: () => openModuleDetail("Maps")
+      },
+      {
+        id: "Admin",
+        label: "Admin & Sinkronisasi",
+        sub: "Master pegawai, Supabase & Sheet",
+        icon: "sliders",
+        grad: "from-[#334155] to-[#0F172A]",
+        badge: "ADMIN",
+        roles: ["admin"],
+        action: () => openModuleDetail("Admin")
+      }
+    ];
+
+    const allowedMenus = menuCatalog.filter(m => m.roles.includes(roleGroup));
+    const deskNav = document.getElementById("desktopNav");
+    const deskGrid = document.getElementById("desktopAppGrid");
+    const mobGrid = document.getElementById("mobileAppGrid");
+
+    document.getElementById("modulCountLabel").textContent = `${allowedMenus.length} Modul (${currentUser.jabatan})`;
+
+    allowedMenus.forEach((item, idx) => {
+      const btnNav = document.createElement("button");
+      btnNav.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-[13px] transition-all ${
+        idx === 0
+          ? "bg-pupr-navy text-white font-semibold shadow-md"
+          : "text-slate-700 font-medium hover:bg-black/[0.04]"
+      }`;
+      btnNav.innerHTML = `
+        <span class="flex items-center gap-3 min-w-0">
+          <span class="lucide-3d-box w-7 h-7 rounded-xl bg-gradient-to-b ${item.grad} text-white shrink-0">
+            <i data-lucide="${item.icon}" class="lucide-3d-icon w-3.5 h-3.5"></i>
+          </span>
+          <span class="truncate">${item.label}</span>
+        </span>
+        ${item.badge ? `<span class="px-2 py-0.5 text-[9.5px] font-extrabold rounded-full bg-amber-100 text-amber-800">${item.badge}</span>` : ""}
+      `;
+      btnNav.onclick = item.action;
+      deskNav.appendChild(btnNav);
+
+      const cardDesk = document.createElement("button");
+      cardDesk.className = "ios-spring group text-left bg-white rounded-[24px] p-5 shadow-ios-sm hover:shadow-ios-md border border-black/[0.05] relative flex flex-col items-center text-center";
+      cardDesk.innerHTML = `
+        ${item.badge ? `<span class="absolute top-4 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200">${item.badge}</span>` : ""}
+        <div class="lucide-3d-box w-14 h-14 rounded-[18px] bg-gradient-to-b ${item.grad} text-white mb-3.5">
+          <i data-lucide="${item.icon}" class="lucide-3d-icon w-7 h-7"></i>
+        </div>
+        <h3 class="font-display font-bold text-[15px] text-slate-900">${item.label}</h3>
+        <p class="mt-0.5 text-xs text-slate-500">${item.sub}</p>
+      `;
+      cardDesk.onclick = item.action;
+      deskGrid.appendChild(cardDesk);
+
+      const cardMob = document.createElement("button");
+      cardMob.className = "ios-spring group bg-white rounded-2xl p-3.5 shadow-ios-sm border border-black/[0.05] flex flex-col items-center text-center relative";
+      cardMob.innerHTML = `
+        ${item.badge ? `<span class="absolute top-2.5 right-2.5 px-1.5 py-0.5 rounded-full text-[8.5px] font-extrabold bg-amber-100 text-amber-800">${item.badge}</span>` : ""}
+        <div class="lucide-3d-box w-11 h-11 rounded-[14px] bg-gradient-to-b ${item.grad} text-white mb-2">
+          <i data-lucide="${item.icon}" class="lucide-3d-icon w-5 h-5"></i>
+        </div>
+        <span class="font-bold text-xs text-slate-900 leading-tight">${item.label}</span>
+        <span class="text-[10px] text-slate-500 mt-0.5 line-clamp-1">${item.sub}</span>
+      `;
+      cardMob.onclick = item.action;
+      mobGrid.appendChild(cardMob);
+    });
+
+    // 3. IndexedDB Helper (Slot 1, 2, 3 & Antrean Upload Drive)
+    function openLocalDb() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("bbws_op_local_db", 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("slots")) db.createObjectStore("slots", { keyPath: "slot" });
+          if (!db.objectStoreNames.contains("upload_queue")) db.createObjectStore("upload_queue", { keyPath: "id", autoIncrement: true });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveSlotToLocalDb(slotNum, payload) {
+      const db = await openLocalDb();
+      const tx = db.transaction(["slots", "upload_queue"], "readwrite");
+      tx.objectStore("slots").put({ slot: slotNum, ...payload });
+      tx.objectStore("upload_queue").add({
+        slot: slotNum,
+        fileName: `${new Date().toISOString().slice(0, 10)}_${currentUser.id_nip}_slot${slotNum}.jpg`,
+        ppk: currentUser.ppk || "Umum",
+        base64Data: payload.base64Data,
+        status: "queued"
+      });
+      await refreshQueueCounter();
+    }
+
+    async function refreshQueueCounter() {
+      const db = await openLocalDb();
+      const tx = db.transaction("upload_queue", "readonly");
+      const countReq = tx.objectStore("upload_queue").count();
+      countReq.onsuccess = () => {
+        document.getElementById("queueCounterLabel").textContent = `Antre: ${countReq.result}`;
+      };
+    }
+    refreshQueueCounter();
+
+    window.flushOfflineQueueToDrive = async function () {
+      const db = await openLocalDb();
+      const tx = db.transaction("upload_queue", "readwrite");
+      const store = tx.objectStore("upload_queue");
+      const getAllReq = store.getAll();
+
+      getAllReq.onsuccess = async () => {
+        const items = getAllReq.result || [];
+        if (items.length === 0) {
+          showToast("Tidak ada foto dalam antrean lokal.");
+          return;
+        }
+        showToast(`Mengunggah ${items.length} foto ke Google Drive (lh3)...`);
+        for (const item of items) {
+          try {
+            const resp = await fetch(GAS_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "uploadFoto",
+                kategori: "absensi",
+                ppk: item.ppk,
+                fileName: item.fileName,
+                base64Data: item.base64Data
+              })
+            });
+            const resJson = await resp.json();
+            if (resJson.ok) {
+              const delTx = db.transaction(["upload_queue", "slots"], "readwrite");
+              delTx.objectStore("upload_queue").delete(item.id);
+              const slotGet = delTx.objectStore("slots").get(item.slot);
+              slotGet.onsuccess = () => {
+                if (slotGet.result) {
+                  slotGet.result.lh3Url = resJson.lh3Url;
+                  slotGet.result.uploaded = true;
+                  delTx.objectStore("slots").put(slotGet.result);
+                }
+              };
+              updateStageVisual(item.slot, resJson.lh3Url, true);
+            }
+          } catch (_) {}
+        }
+        await refreshQueueCounter();
+        showToast("Sinkronisasi antrean foto selesai!");
+      };
+    };
+
+    // 4. Upload Foto_A & Foto_B ke GAS Drive (lh3) + Supabase & Sheet
+    function readFileBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    window.handleMasterPhotoUpload = async function (event, kategori, kolomDb) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      showToast(`Mengunggah ${kategori.toUpperCase()} ke Drive...`);
+
+      try {
+        const base64Data = await readFileBase64(file);
+        const resp = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "uploadFoto",
+            kategori,
+            fileName: `${kategori.toUpperCase()}_${currentUser.id_nip}_${Date.now()}.png`,
+            base64Data
+          })
+        });
+        const resJson = await resp.json();
+        if (!resJson.ok) throw new Error(resJson.error || "Upload GAS gagal");
+
+        currentUser[kolomDb] = resJson.lh3Url;
+        currentUser.updated_at = new Date().toISOString();
+        localStorage.setItem("bbws_user", JSON.stringify(currentUser));
+        applyUserProfile(currentUser);
+
+        await supabase
+          .from("pegawai")
+          .update({ [kolomDb]: resJson.lh3Url, updated_at: currentUser.updated_at })
+          .eq("id_nip", currentUser.id_nip);
+
+        fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "syncPegawai", pegawai: currentUser })
+        }).catch(() => {});
+
+        showToast(`${kategori.toUpperCase()} tersimpan (link lh3 aktif)!`);
+      } catch (err) {
+        showToast("Gagal upload: " + err.message);
+      }
+    };
+
+    // 5. Kamera Langsung + Watermark Canvas + Slot 1, 2, 3
+    let activeSlot = 1;
+    let mediaStream = null;
+    const slotState = { 1: null, 2: null, 3: null };
+
+    window.openCameraModal = async function (slot = null) {
+      const nextSlot = slot || (!slotState[1] ? 1 : !slotState[2] ? 2 : 3);
+      window.selectCameraStage(nextSlot);
+      const modal = document.getElementById("cameraModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+          const video = document.getElementById("cameraVideo");
+          video.srcObject = mediaStream;
+          document.getElementById("cameraFallbackOverlay").classList.add("hidden");
+        }
+      } catch (_) {
+        document.getElementById("cameraFallbackOverlay").classList.remove("hidden");
+      }
+      lucide.createIcons();
+    };
+
+    window.closeCameraModal = function () {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+      const modal = document.getElementById("cameraModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.selectCameraStage = function (slot) {
+      activeSlot = slot;
+      const pct = slot === 1 ? "0%" : slot === 2 ? "50%" : "100%";
+      document.getElementById("cameraModalTitle").textContent = `Kamera Absensi • Slot ${slot} (${pct})`;
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById(`camBtn${n}`);
+        btn.className = n === slot
+          ? "py-2 rounded-xl text-xs font-bold bg-ios-blue text-white shadow-sm"
+          : "py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700";
+      });
+    };
+
+    window.captureWatermarkedPhoto = async function () {
+      const canvas = document.getElementById("watermarkCanvas");
+      const video = document.getElementById("cameraVideo");
+      const w = 800, h = 600;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+
+      if (video && video.readyState >= 2) {
+        ctx.drawImage(video, 0, 0, w, h);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#0B2347");
+        grad.addColorStop(1, "#1D4ED8");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(251,191,36,0.25)";
+        ctx.font = "bold 44px sans-serif";
+        ctx.fillText("BBWS OP • WATERMARK", 60, 260);
+      }
+
+      const pctText = activeSlot === 1 ? "0% (PAGI)" : activeSlot === 2 ? "50% (SIANG)" : "100% (SORE)";
+      const nowStr = new Date().toLocaleString("id-ID");
+      ctx.fillStyle = "rgba(11, 35, 71, 0.82)";
+      ctx.fillRect(20, h - 135, w - 40, 115);
+      ctx.fillStyle = "#FBBF24";
+      ctx.font = "bold 18px monospace";
+      ctx.fillText(`BBWS OP | TAHAP ${pctText} | ${nowStr}`, 36, h - 102);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "16px monospace";
+      ctx.fillText(`${currentUser.nama} (${currentUser.id_nip}) - ${currentUser.jabatan}`, 36, h - 72);
+      ctx.fillText(`Wilayah: ${currentUser.ppk || "-"} / ${currentUser.daerah_irigasi || "-"}`, 36, h - 44);
+
+      const base64Data = canvas.toDataURL("image/jpeg", 0.82);
+      slotState[activeSlot] = { waktu: nowStr, base64Data, uploaded: false };
+      await saveSlotToLocalDb(activeSlot, slotState[activeSlot]);
+
+      // Coba langsung upload ke Drive via GAS
+      let lh3Url = "";
+      try {
+        const resp = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "uploadFoto",
+            kategori: "absensi",
+            ppk: currentUser.ppk || "Umum",
+            fileName: `${new Date().toISOString().slice(0, 10)}_${currentUser.id_nip}_slot${activeSlot}.jpg`,
+            base64Data
+          })
+        });
+        const resJson = await resp.json();
+        if (resJson.ok) {
+          lh3Url = resJson.lh3Url;
+          slotState[activeSlot].uploaded = true;
+          slotState[activeSlot].lh3Url = lh3Url;
+        }
+      } catch (_) {}
+
+      updateStageVisual(activeSlot, lh3Url, slotState[activeSlot].uploaded);
+      if (activeSlot === 3) {
+        const ketInput = document.getElementById("keteranganLaporan");
+        ketInput.disabled = false;
+        ketInput.placeholder = "Tuliskan uraian pekerjaan harian (0% -> 100%) lalu klik Kirim Laporan...";
+        document.getElementById("btnKirimLaporan").disabled = false;
+      }
+
+      window.closeCameraModal();
+      showToast(
+        slotState[activeSlot].uploaded
+          ? `Slot ${activeSlot} terunggah ke Drive (lh3)!`
+          : `Slot ${activeSlot} tersimpan di Lokal DB (antre upload).`
+      );
+    };
+
+    function updateStageVisual(slot, lh3Url, isUploaded) {
+      const statusEl = document.getElementById(`stageStatus${slot}`);
+      const badgeEl = document.getElementById(`stageBadge${slot}`);
+      const pct = slot === 1 ? "0%" : slot === 2 ? "50%" : "100%";
+
+      statusEl.innerHTML = isUploaded
+        ? `<i data-lucide="cloud-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i><span class="text-emerald-700 font-semibold truncate">Terkirim Drive (lh3)</span>`
+        : `<i data-lucide="hard-drive" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i><span class="text-amber-700 font-semibold truncate">Antre di Lokal DB (Slot ${slot})</span>`;
+
+      badgeEl.textContent = `✓ ${pct}`;
+
+      const done = [1, 2, 3].filter(n => Boolean(slotState[n])).length;
+      document.getElementById("overallAttendanceBadge").textContent = `${done}/3 Tahap`;
+      document.getElementById("attendanceProgressBar").style.width = `${Math.round((done / 3) * 100)}%`;
+
+      const mobText = document.getElementById(`mobStage${slot}Text`);
+      const mobBadge = document.getElementById(`mobStage${slot}Badge`);
+      if (mobText) mobText.textContent = isUploaded ? "Terkirim Drive" : "Antre Lokal DB";
+      if (mobBadge) mobBadge.textContent = "✓";
+
+      lucide.createIcons();
+    }
+
+    window.submitFinalAttendance = async function () {
+      const ket = document.getElementById("keteranganLaporan").value.trim();
+      if (!ket) {
+        showToast("Isi keterangan laporan terlebih dahulu.");
+        return;
+      }
+
+      const payloadAbsensi = {
+        tanggal: new Date().toISOString().slice(0, 10),
+        id_nip: currentUser.id_nip,
+        nama: currentUser.nama,
+        jabatan: currentUser.jabatan,
+        ppk: currentUser.ppk,
+        daerah_irigasi: currentUser.daerah_irigasi,
+        foto_0_url: slotState[1]?.lh3Url || "LOKAL_SLOT_1",
+        foto_50_url: slotState[2]?.lh3Url || "LOKAL_SLOT_2",
+        foto_100_url: slotState[3]?.lh3Url || "LOKAL_SLOT_3",
+        keterangan: ket,
+        status_verifikasi: "Menunggu"
+      };
+
+      await supabase.from("absensi_harian").insert(payloadAbsensi).catch(() => {});
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "syncAbsensi", absensi: payloadAbsensi })
+      }).catch(() => {});
+
+      showToast("Laporan harian (0% • 50% • 100%) berhasil dikirim!");
+    };
+
+    // 6. Modal Detail & Toast
+    window.openModuleDetail = function (key) {
+      const map = {
+        Dashboard: { badge: "RINGKASAN", title: "Dashboard Pegawai", body: `<p>Akun <strong>${currentUser.nama}</strong> (${currentUser.jabatan}) bertugas di <strong>${currentUser.daerah_irigasi || "-"}</strong>.</p>` },
+        Tugas: { badge: "PENUGASAN", title: isStaf ? "Instruksi Anggota D.I" : "Tugas Harian Anda", body: `<p>${isStaf ? "Kelola dan berikan tugas operasional kepada PPA & Pekarya di wilayah D.I Anda." : "Lihat instruksi kerja harian dari Staf Pengamat D.I Anda."}</p>` },
+        Verifikasi: { badge: "VERIFIKASI STAF", title: "Verifikasi Absen & Tugas D.I", body: `<p>Periksa dan setujui laporan 0%–100% serta tugas PPA & Pekarya di <strong>${currentUser.daerah_irigasi || "-"}</strong>.</p>` },
+        Raport: { badge: "E-RAPORT", title: "Rekap Kinerja & Kehadiran", body: `<p>${isStaf || isAdminOrPimpinan ? "Menampilkan rekap raport pribadi dan rekap anggota D.I." : "Menampilkan rekap kehadiran dan ketuntasan laporan harian pribadi."}</p>` },
+        Maps: { badge: "GIS SEBARAN", title: "Peta Sebaran & Aset Irigasi", body: `<p>${isAdminOrPimpinan ? "Pimpinan melihat sebaran seluruh pegawai (foto 0%), pintu air, dan ruas saluran." : isStaf ? "Staf melihat sebaran pegawai foto 0%, pintu air, dan ruas saluran di D.I-nya." : "PPA/Pekarya melihat titik lokasi absensi sendiri."}</p>` },
+        Admin: { badge: "ADMIN PANEL", title: "Master Pegawai & Sinkronisasi", body: `<p>Kelola data pegawai Supabase dan sinkronisasi otomatis ke Google Spreadsheet via GAS.</p>` }
+      };
+      const item = map[key] || map.Dashboard;
+      document.getElementById("detailBadge").textContent = item.badge;
+      document.getElementById("detailTitle").textContent = item.title;
+      document.getElementById("detailBody").innerHTML = item.body;
+      const m = document.getElementById("detailModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      lucide.createIcons();
+    };
+
+    window.openProfileSheet = function () {
+      document.getElementById("detailBadge").textContent = "PROFIL KEPEGAWAIAN";
+      document.getElementById("detailTitle").textContent = currentUser.nama || "Pegawai";
+      document.getElementById("detailBody").innerHTML = `
+        <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">ID_NIP</span><span class="font-bold text-pupr-navy">${currentUser.id_nip || "-"}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Jabatan</span><span class="font-bold">${currentUser.jabatan || "-"}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">PPK / D.I</span><span class="font-bold">${currentUser.ppk || "-"} / ${currentUser.daerah_irigasi || "-"}</span></div>
+        </div>
+      `;
+      const m = document.getElementById("detailModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      lucide.createIcons();
+    };
+
+    window.closeDetailModal = function () {
+      const m = document.getElementById("detailModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    };
+
+    window.logoutUser = function () {
+      localStorage.removeItem("bbws_user");
+      window.location.href = "index.html";
+    };
+
+    window.setPreviewMode = function (mode) {
+      const dView = document.getElementById("desktopView");
+      const mView = document.getElementById("mobileView");
+      const bDesk = document.getElementById("btnModeDesktop");
+      const bMob = document.getElementById("btnModeMobile");
+      if (mode === "mobile") {
+        dView.classList.add("hidden");
+        mView.classList.remove("hidden");
+        bMob.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm";
+        bDesk.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+      } else {
+        mView.classList.add("hidden");
+        dView.classList.remove("hidden");
+        bDesk.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-slate-900 shadow-sm";
+        bMob.className = "flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-slate-600 hover:text-slate-900";
+      }
+      lucide.createIcons();
+    };
+
+    let toastTimer;
+    window.showToast = function (msg) {
+      const toast = document.getElementById("iosToast");
+      document.getElementById("iosToastMsg").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    };
+
+    // Jam Real-Time
+    function tickClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const str = `${hh}.${mm}`;
+      document.getElementById("desktopClockTime").textContent = str;
+      document.getElementById("mobileClockTime").textContent = str;
+      document.getElementById("mobileStatusTime").textContent = str;
+      document.getElementById("desktopClockDate").textContent = now.toLocaleDateString("id-ID", {
+        weekday: "long", day: "numeric", month: "short", year: "numeric"
+      });
+    }
+    tickClock();
+    setInterval(tickClock, 30000);
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
